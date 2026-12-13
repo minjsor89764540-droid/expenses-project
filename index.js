@@ -10,7 +10,6 @@ app.use(express.json());
 
 const PORT = 4000;
 
-// Бүх зардлыг авах
 app.get("/expenses", async (req, res) => {
   try {
     const data = await fs.readFile("expenses.json", "utf-8");
@@ -22,7 +21,6 @@ app.get("/expenses", async (req, res) => {
   }
 });
 
-// Шинэ зардал нэмэх
 app.post("/expenses", async (req, res) => {
   try {
     const { name, amount, category } = req.body;
@@ -56,7 +54,6 @@ app.post("/expenses", async (req, res) => {
   }
 });
 
-// Зардал устгах
 app.delete("/expenses/:id", async (req, res) => {
   try {
     const data = await fs.readFile("expenses.json", "utf-8");
